@@ -1,0 +1,10 @@
+choice	default	place in the paper
+Rating of each item	centre of the mean marker in Figures 1 and 2, read from the drawing	companion paper, PDF pages 28 and 29; the averages are not printed as numbers
+Items in the formula	92: the 98 less five digital items and cramped work space	companion, paragraph 25
+Importance	O*NET 26.2, scale IM, values 1 to 5, divided by their sum over the 92 items for each occupation	companion, Box 1 and paragraph 24: values are standardised to sum to 100 because their sums differ between occupations; no formula is printed
+Values O*NET marks 'recommend suppress'	kept	not stated
+From O*NET occupations to SOC groups	simple mean over the O*NET occupations of the group	not stated
+Occupations at the highest risk	top quartile of the 95 SOC 3-digit groups, each counted once; 23 groups (Stata's xtile)	Outlook, note of Figure 3.5; the counting rule is not stated
+Employment	CPS basic monthly files, 12 months of 2019, main job, all ages 16 and over, composited final weight	companion, paragraph 28 and note of Figure 6 name the CPS 2019; files, months and weight are not stated
+Census occupation codes to SOC groups	Census 2010 list, then the O*NET 2010 to 2019 crosswalk; a code that reaches several groups is split by crosswalk lines. This gives SOC 2018 groups	not stated for the United States; the Outlook names SOC 2018 (note of Figure 3.4), the companion SOC 2010 for its European crosswalk (note of Figure 6)
+Persons without an occupation	none found among the employed	not stated

@@ -1,0 +1,53 @@
+Fri Dec 25 12:22:08 PST 2026
+FROZEN BEFORE ANY RESULT OF OURS WAS COMPUTED. Study 281, OECD Employment Outlook 2023, chapter 3.
+
+MAIN NUMBER. Share of employment in occupations at the highest risk of automation, United States, 2019: Figure 3.5, p. 118.
+Printed as a bar only; its data file (StatLink xkr98z, sheet g3-5) gives 0.2118 for the United States. The target is read from that file.
+The 27% in the text is the mean over 27 countries; 26 of them need the EU Labour Force Survey (private), so it cannot be computed here.
+
+MATCH RULE. Main: our share within 4 percent of the file's value (20.33 to 22.03 percent), same direction. Said beside it: whether it rounds to 21.
+Second (1): 22 broad occupations (SOC 2-digit), degree of automatability in the data file of Figure 3.4 (StatLink 36psan, full precision):
+  largest absolute difference at most 0.02 points on the 0-5 scale; the order of the 22 names is also compared. 4 percent is too wide here (values run 2.02 to 2.61).
+Second (2): 95 detailed occupations (SOC 3-digit), Figures A C.1 and A C.2 of the companion, bar lengths read from the drawing: same rule 0.02, and
+  the names of our top quartile against the names of the longest bars in the paper (same count).
+
+INPUTS (addresses, dates, sha256 in inputs/SOURCES.tsv). Companion paper: Lassebie and Quintini (2022), doi 10.1787/646aad77-en, PDF of 67 pages.
+O*NET database 26.2 (the release named in Box 1 of the companion), text files Skills, Abilities, Work Activities, Knowledge, scale IM.
+Current Population Survey (CPS), basic monthly public files, 12 months of 2019, US Census Bureau (the companion names the CPS 2019, not which files).
+Census Bureau 2010 occupation code list (codes used in the CPS in 2019, with SOC 2010 codes). O*NET 2010 to 2019 taxonomy crosswalk. O*NET-SOC 2019 structure (names).
+
+STEPS
+A. Average expert rating per item. Figures 1 and 2 of the companion (PDF pages 28 and 29) are vector drawings. The mean is the blue square marker (fill 0, 0.184, 0.424),
+   the ends of the 95% interval are black, the mode is a grey triangle. Rating = 5 * (centre of the marker - left edge of the plot area) / (width of the plot area).
+   The plot area is the light grey rectangle (0 at its left edge, 5 at its right edge). Markers go with item names by vertical order (42 names on Figure 1, 56 on Figure 2).
+   Checks: all modes must fall on whole numbers (within 0.02); the middle of the interval must equal the mean (within 0.02); Figure 1 values below 2, Figure 2 values 2 or more.
+B. Items used: the 98 less five digital items inspired by ESCO and less cramped work space = 92 (companion, paragraph 25). Names matched to O*NET element names. Skills and Abilities first,
+   then Work Activities (assisting and caring, selling or influencing, consultation and advice, scheduling work), then Knowledge (Fine Arts).
+C. For each O*NET-SOC occupation (873 with ratings): importance values (scale IM, 1 to 5, not shifted) divided by their sum over the 92 items; degree = sum of rating * share (equation 2, paragraph 24).
+   All values are kept, also those O*NET marks "recommend suppress".
+D. SOC 2-digit and 3-digit degree: simple mean over the O*NET-SOC occupations of the group (not stated in the paper). A 3-digit group is the first four characters of the code (11-1 = 11-1000;
+   95 groups have ratings).
+E. Highest risk = top quartile of the 95 3-digit groups (each group counts once; the note of Figure 3.5 says "The SOC 3-digit occupations at highest risk of automation (top quartile)").
+   Quartile rule = Stata's xtile with 4 groups: with 95 groups the 23 highest values. Reason: the authors' data file holds single-precision values under a Stata-style name (autom_mean_std2).
+   The variant with 24 groups will be shown beside it.
+F. Employment: persons with PEMLR (columns 180-181) 1 or 2, occupation of the main job PEIO1OCD (columns 860-863), weight PWCMPWGT (846-855), all ages 16+, sum of 12 months.
+   Census 2010 code -> SOC 2010 detailed codes (an X stands for any digit; a code ending in 0 stands for all detailed codes of the broad group) -> SOC 2018 3-digit group by the O*NET crosswalk;
+   when one Census code reaches several groups, its employment is split by the number of crosswalk lines in each. If no line is found: the 3-digit group with the same first four characters.
+   Occupation-less records are left out of both numerator and denominator (count reported).
+G. Share = employment in the top-quartile groups / employment in all 95 groups.
+
+TESTS THAT MUST FAIL (fall outside the 4 percent band, or outside 0.02): the lowest quartile in place of the highest; ratings given to the items in reverse order; ratings shuffled at random over the
+   items (1000 draws, seed 281: report the share of draws inside the band and the count of draws that meet the 0.02 rule; must be under 5 percent for the first and 0 for the second);
+   the companion's other definition (more than 25% of important items highly automatable), which should give well below the target.
+
+VARIANTS TO BE SHOWN, never to replace the default: 24 groups; mean over 6-digit SOC first; importance averaged over the group before standardising; importance not standardised (rating weighted by raw importance, scaled
+   by the overall mean); March 2019 only; quartile weighted by employment.
+
+SEEN BEFORE THIS FILE: the target 21.18; the 22 values of Figure 3.4's data file and the names of the figure labels; January 2019 CPS employment total (154.96 million); that 95 groups have O*NET ratings.
+No degree of automatability and no share of ours had been computed.
+
+ADDED BY THE SECOND CHECK, Fri Dec 25 15:52:36 PST 2026 (nothing above was changed; the main number did not move, 23.25)
+- Weights, step C: kept. The companion gives as its reason that the importance values "do not sum to the same value for different occupations"; dividing by the occupation's own sum does what this says.
+- CPS employment is now compared month by month with a public file (BLS series LNU02000000, from FRED) in place of a total typed from memory.
+- Test with the companion's other definition: two items drawn at 3.4999 stand in the paper's own box of items at 3.5 or more. Ratings are now rounded to 2 decimals before the cut: 0.83 percent before, 7.31 after.
+- New test: names of the top quartile under 1000 random orders. New diagnostics: Figure 5 of the companion, and SOC 2010 groups without the crosswalk. They were chosen after the result was seen.

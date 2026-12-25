@@ -1,0 +1,35 @@
+items read from Figures 1 and 2 (the paper: 98) | ours 98 | target 98 | passed
+scale: largest distance of a mode from a whole number | ours 0.0026 | target under 0.02 | passed
+scale: largest distance between the mean and the middle of its interval | ours 0.0023 | target under 0.02 | passed
+Figure 1 below 2, Figure 2 at 2 or more | ours 1.95 / 2.06 | target 2 | passed
+items without an O*NET importance value, left out (the paper: 5 digital, 1 cramped work space) | ours 6 | target 6 | passed
+all 35 skills and all 52 abilities of O*NET are used | ours 35, 52 | target 35, 52 | passed
+O*NET occupations with all importance values / dropped | ours 873 / 0 | target 873 / 0 | passed
+SOC 3-digit groups with a degree (bars in Figures A C.1 and A C.2: 95) | ours 95 | target 95 | passed
+CPS employment, each month of 2019: largest difference from the published monthly level, thousands (12-month means in brackets) | ours 0.47 (157538) | target at most 0.5 (157538) | passed
+CPS employment without an occupation code of the list, or in a group without a degree | ours 0.0000 / 0.0000 | target 0 / 0 | passed
+MAIN: share of US employment in the top quartile of occupations, percent (Figure 3.5) | ours 23.25 | target 21.18 | FAILED
+MAIN rounds to the same whole percent | ours 23 | target 21 | FAILED
+22 broad occupations: largest difference in degree (Figure 3.4 data file) | ours -0.2634 (Construction and Extraction) | target within 0.02 | FAILED
+22 broad occupations: same order, places that agree | ours 15 | target 22 | FAILED
+95 detailed occupations: largest difference in degree (bars of Figures A C.1, A C.2) | ours -0.2994 (Fishing and Hunting Workers) | target within 0.02 | FAILED
+top quartile: names shared with the 23 longest bars of the paper | ours 23 | target 23 | passed
+must miss: lowest quartile | ours 37.85 | target outside the band | passed
+must miss: ratings in reverse order | ours 37.85 | target outside the band | passed
+must miss: 1000 random orders of the ratings, share inside the band | ours 13.4% | target under 5% | FAILED
+must miss: 1000 random orders, all 22 broad occupations within 0.02 | ours 0 | target 0 | passed
+must miss: 1000 random orders, draws that share all 23 names with the longest bars (in brackets: 20 or more names; most in one draw). Added by the second check | ours 0 (56; 22) | target 0 | passed
+must miss: the companion's other definition (more than 25% of important items highly automatable) | ours 7.31 | target below the band | passed
+
+Variants (percent of US employment)
+  default                                       23.25  (outside the band)
+  top 24 groups                                 23.85  (outside the band)
+  mean over 6-digit occupations first           23.25  (outside the band)
+  importance averaged over the group first      23.25  (outside the band)
+  importance not standardised                   15.67  (outside the band)
+  March 2019 only                               23.15  (outside the band)
+  quartile of workers, not of occupations       25.82  (outside the band)
+
+Census occupation codes without a crosswalk line, kept in the group of the same three digits: 2200 (25-1000), 2340 (25-3000), 3540 (29-9000), 9000 (53-1000)
+Census occupation codes split over several groups: 0430 {'11-9': 0.71, '13-1': 0.07, '11-3': 0.21}, 0740 {'13-1': 0.89, '47-4': 0.11}, 1107 {'13-1': 0.13, '15-1': 0.8, '15-2': 0.07}, 1950 {'19-4': 0.5, '19-3': 0.5}, 2160 {'27-3': 0.33, '23-2': 0.67}, 2550 {'25-4': 0.12, '25-9': 0.88}, 2900 {'27-4': 0.75, '43-2': 0.25}, 3510 {'29-2': 0.5, '29-9': 0.5}, 3535 {'29-2': 0.88, '29-9': 0.12}, 4320 {'39-1': 0.5, '53-1': 0.25, '11-9': 0.25}, 4650 {'39-4': 0.5, '39-9': 0.5}, 5240 {'43-4': 0.5, '29-2': 0.5}, 5920 {'43-9': 0.5, '15-2': 0.5}, 6765 {'47-4': 0.75, '47-2': 0.25}, 8965 {'51-9': 0.75, '53-7': 0.25}, 9520 {'53-7': 0.5, '47-5': 0.5}, 9820 {'55-3': 0.89, '17-3': 0.11}
+Items left out: Web Development and Cloud, Digital content creation, Digital communication and collaboration, ICT Safety, Networks and Servers, Cramped Work Space, Awkward Positions, Digital data processing

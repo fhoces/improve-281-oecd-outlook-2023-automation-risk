@@ -1,0 +1,50 @@
+Degree of automatability under other readings of 'importance' (diagnostic)
+as frozen: importance 1 to 5, divided by its sum           22 groups: max diff 0.2634, places 15 | 95 groups: max diff 0.2994 | top 23 names 23 | US share 23.25
+importance less 1 (0 to 4), divided by its sum             22 groups: max diff 0.2332, places 13 | 95 groups: max diff 0.2491 | top 23 names 23 | US share 23.25
+importance made to sum to one for each item, then as frozen 22 groups: max diff 0.1948, places 9 | 95 groups: max diff 0.2274 | top 23 names 22 | US share 23.68
+only items with importance above 3                         22 groups: max diff 0.4020, places 5 | 95 groups: max diff 0.5487 | top 23 names 21 | US share 23.96
+
+Rank correlation of our 95 degrees with the bars of the paper: 0.994
+Rank correlation of our 22 degrees with the data file of Figure 3.4: 0.991; range ours 2.13 to 2.35, theirs 2.02 to 2.61
+US share with the paper's own ranking (bars) in place of ours: top 23 23.25, top 24 23.85
+Groups in the top quartile, in the paper's order, with our degree, their share of US employment in percent and the running sum
+  45-3  Fishing and Hunting Workers                                    ours 2.382   0.02    0.02
+  47-5  Extraction Workers                                             ours 2.369   0.12    0.14
+  45-4  Forest, Conservation, and Logging Workers                      ours 2.370   0.06    0.20
+  53-4  Rail Transportation Workers                                    ours 2.366   0.07    0.26
+  51-7  Woodworkers                                                    ours 2.366   0.10    0.36
+  37-3  Grounds Maintenance Workers                                    ours 2.363   0.81    1.17
+  53-7  Material Moving Workers                                        ours 2.365   3.72    4.89
+  47-2  Construction Trades Workers                                    ours 2.357   4.48    9.37
+  53-3  Motor Vehicle Operators                                        ours 2.358   3.19   12.55
+  47-3  Helpers, Construction Trades                                   ours 2.358   0.03   12.58
+  51-4  Metal Workers and Plastic Workers                              ours 2.355   1.07   13.65
+  51-6  Textile, Apparel, and Furnishings Workers                      ours 2.346   0.32   13.97
+  53-5  Water Transportation Workers                                   ours 2.337   0.04   14.02
+  51-3  Food Processing Workers                                        ours 2.344   0.49   14.51
+  51-9  Other Production Occupations                                   ours 2.338   1.74   16.25
+  45-2  Agricultural Workers                                           ours 2.340   0.62   16.87
+  47-4  Other Construction and Related Workers                         ours 2.321   0.25   17.13
+  51-2  Assemblers and Fabricators                                     ours 2.331   0.73   17.85
+  49-3  Vehicle and Mobile Equipment Mechanics, Installers, and Repair ours 2.323   1.18   19.03
+  49-9  Other Installation, Maintenance, and Repair Occupations        ours 2.317   1.44   20.47
+  53-6  Other Transportation Workers                                   ours 2.310   0.19   20.66
+  37-2  Building Cleaning and Pest Control Workers                     ours 2.313   2.43   23.09
+  51-8  Plant and System Operators                                     ours 2.309   0.16   23.25
+  35-9  Other Food Preparation and Serving Related Workers             ours 2.304   0.59   23.85
+  51-5  Printing Workers                                               ours 2.296   0.11   23.96
+  53-2  Air Transportation Workers                                     ours 2.295   0.19   24.14
+  35-2  Cooks and Food Preparation Workers                             ours 2.298   1.98   26.12
+
+US share of the same 23 groups for other populations of the CPS (12 months of 2019)
+  unweighted persons                            22.94
+  ages 16 to 64                                 23.49
+  employees only (class of worker 1 to 5)       23.43
+  ages 16 and over, as frozen                   23.25
+
+Occupation codes: the same 23 groups with the SOC 2010 group of each Census code, no crosswalk to SOC 2018
+  US share 22.27; material moving workers 2.59 percent of employment in place of 3.72 (stock clerks moved into this group in SOC 2018)
+
+Figure 5 of the companion: share of the important items (group mean of importance above 3) of 22 broad occupations, percent
+  highly automatable (3.5 or more)   within 0.1 points of the bar: 15 of 22; largest difference +2.70 (Management)
+  bottleneck (1 or less)             within 0.1 points of the bar: 15 of 22; largest difference +2.31 (Healthcare Practitioners and Technical Occupations)
