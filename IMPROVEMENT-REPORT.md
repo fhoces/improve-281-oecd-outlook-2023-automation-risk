@@ -6,7 +6,7 @@
 | Authors | OECD, 2023 (the measure is from Lassébie and Quintini, 2022) |
 | Version used | The report (https://doi.org/10.1787/08785bba-en) and its companion working paper (https://doi.org/10.1787/646aad77-en) |
 | Census score before | 3 of 6: code not published (the Figure 3.5 data file holds typed results; no code) |
-| Census score after | 4 of 6: the calculation runs from public files and the main number misses; mark "ratings read off a figure" |
+| Census score after | 5 of 6 since 29 December 2026 (matches, from processed data or inputs as printed), under the match rule of that date: within 10 percent of the printed number (note of 29 December 2026 below). Before: 4 of 6: the calculation runs from public files and the main number misses; mark "ratings read off a figure" |
 | Date | 2026-12-25 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 4.94 dollars at API list prices: 2.04 for the searches, the code and its checks and 2.90 for the second check and this repository |
@@ -86,3 +86,9 @@ Each takes under a minute. `sh test/clean_run.sh python3` runs the code from a c
 - `log/frozen.txt`: the choices written before any result.
 - `out/`: checks, choices, diagnostics, and our 95 occupation groups.
 - `test/`: the run from a clean copy.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. This report was written under the earlier rule (within 4 percent, and in some cases rounding to the printed digits). Nothing in the code or the outputs changed. 23.25 percent against the 21.18 of the OECD's file is 9.8 percent above: a match, close to the limit of the rule.
+
+29 December 2026: level 4 to 5, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).

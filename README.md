@@ -4,6 +4,8 @@ OECD Publishing, 2023. The measure of automation risk is from Lassébie and Quin
 
 **What was improved, and how it was checked: see the report, [IMPROVEMENT-REPORT.md](IMPROVEMENT-REPORT.md).**
 
+**Level since 29 December 2026: 5 of 6.** The census project's match rule changed that day to within 10 percent of the printed number, with no rounding condition; see the note of that date at the end of the report. 29 December 2026: level 4 to 5, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
+
 This repository holds one improvement made by the census of quantitative analyses of AI and the US economy: Python code, written from the two papers
 by the census project, for the share of US employment in the occupations at the highest risk of automation in 2019 (Figure 3.5). The code gives
 23.25 percent and the OECD's data file 21.18 percent, so the number is not reproduced. Everything is in `improved/`. It holds none of the authors'
