@@ -5,8 +5,8 @@
 | Study | OECD Employment Outlook 2023: Artificial Intelligence and the Labour Market |
 | Authors | OECD, 2023 (the measure is from Lassébie and Quintini, 2022) |
 | Version used | The report (https://doi.org/10.1787/08785bba-en) and its companion working paper (https://doi.org/10.1787/646aad77-en) |
-| Census score before | 4 of 7: code not published (the Figure 3.5 data file holds typed results; no code) |
-| Census score after | 5 of 7: the calculation runs from public files and the main number misses; mark "ratings read off a figure" |
+| Census score before | 3 of 6: code not published (the Figure 3.5 data file holds typed results; no code) |
+| Census score after | 4 of 6: the calculation runs from public files and the main number misses; mark "ratings read off a figure" |
 | Date | 2026-12-25 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 4.94 dollars at API list prices: 2.04 for the searches, the code and its checks and 2.90 for the second check and this repository |
